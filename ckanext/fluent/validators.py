@@ -1,5 +1,6 @@
 import json
 import re
+import six
 
 from ckan.plugins.toolkit import missing, _, get_validator, Invalid
 from pylons import config
@@ -81,7 +82,7 @@ def fluent_text(field, schema):
         value = data[key]
         # 1 or 2. dict or JSON encoded string
         if value is not missing:
-            if isinstance(value, basestring):
+            if isinstance(value, six.string_types):
                 try:
                     value = json.loads(value)
                 except ValueError:
@@ -104,7 +105,7 @@ def fluent_text(field, schema):
                 if not m:
                     errors[key].append(_('invalid language code: "%s"') % lang)
                     continue
-                if not isinstance(text, basestring):
+                if not isinstance(text, six.string_types):
                     errors[key].append(_('invalid type for "%s" value') % lang)
                     continue
                 if isinstance(text, str):
@@ -233,7 +234,7 @@ def fluent_tags(field, schema):
                     continue
                 out = []
                 for i, v in enumerate(keys):
-                    if not isinstance(v, basestring):
+                    if not isinstance(v, six.string_types):
                         errors[key].append(
                             _('invalid type for "{lang}" value item {num}').format(
                                 lang=lang, num=i))
@@ -285,7 +286,7 @@ def fluent_tags(field, schema):
                 output = None
                 continue
 
-            if not isinstance(text, basestring):
+            if not isinstance(text, six.string_types):
                 errors[name].append(_('invalid type'))
                 continue
 
