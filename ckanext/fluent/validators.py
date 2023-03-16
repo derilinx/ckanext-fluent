@@ -2,8 +2,7 @@ import json
 import re
 import six
 
-from ckan.plugins.toolkit import missing, _, get_validator, Invalid
-from pylons import config
+from ckan.plugins.toolkit import missing, _, get_validator, Invalid, config
 
 from ckanext.fluent.helpers import (
     fluent_form_languages, fluent_alternate_languages)
@@ -95,7 +94,7 @@ def fluent_text(field, schema):
                 errors[key].append(_('expecting JSON object'))
                 return
 
-            for lang, text in value.iteritems():
+            for lang, text in value.items():
                 try:
                     m = re.match(BCP_47_LANGUAGE, lang)
                 except TypeError:
@@ -108,7 +107,7 @@ def fluent_text(field, schema):
                 if not isinstance(text, six.string_types):
                     errors[key].append(_('invalid type for "%s" value') % lang)
                     continue
-                if isinstance(text, str):
+                if isinstance(text, bytes):
                     try:
                         value[lang] = text.decode('utf-8')
                     except UnicodeDecodeError:
@@ -130,7 +129,7 @@ def fluent_text(field, schema):
         prefix = key[-1] + '-'
         extras = data.get(key[:-1] + ('__extras',), {})
 
-        for name, text in extras.iteritems():
+        for name, text in extras.items():
             if not name.startswith(prefix):
                 continue
             lang = name.split('-', 1)[1]
@@ -240,7 +239,7 @@ def fluent_tags(field, schema):
                                 lang=lang, num=i))
                         continue
 
-                    if isinstance(v, str):
+                    if isinstance(v, bytes):
                         try:
                             out.append(v.decode('utf-8'))
                         except UnicodeDecodeError:
@@ -276,7 +275,7 @@ def fluent_tags(field, schema):
         prefix = key[-1] + '-'
         extras = data.get(key[:-1] + ('__extras',), {})
 
-        for name, text in extras.iteritems():
+        for name, text in extras.items():
             if not name.startswith(prefix):
                 continue
             lang = name.split('-', 1)[1]
@@ -290,7 +289,7 @@ def fluent_tags(field, schema):
                 errors[name].append(_('invalid type'))
                 continue
 
-            if isinstance(text, str):
+            if isinstance(text, bytes):
                 try:
                     text = text.decode('utf-8')
                 except UnicodeDecodeError:
