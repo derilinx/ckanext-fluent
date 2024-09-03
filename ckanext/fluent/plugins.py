@@ -1,6 +1,7 @@
 import ckan.plugins as p
 from ckan.plugins.toolkit import add_template_directory, h
 
+from typing import Any
 from ckanext.fluent import validators, helpers
 
 
@@ -9,6 +10,7 @@ class FluentPlugin(p.SingletonPlugin):
     p.implements(p.IValidators)
     p.implements(p.IConfigurer)
     p.implements(p.ITemplateHelpers)
+    p.implements(p.IPackageController, inherit=True)
 
     def update_config(self, config):
         """
@@ -36,3 +38,18 @@ class FluentPlugin(p.SingletonPlugin):
             'fluent_core_translated_output':
                 validators.fluent_core_translated_output,
             }
+
+    # IPackageController
+    def before_dataset_index(self, search_data: dict[str, Any]):
+        translated_keys = ['notes_translated', 'title_translated'] 
+
+        for key in translated_keys:
+            if key in search_data and isinstance(search_data[key], dict):
+                translated_key_dict = search_data.pop(key)
+                for lang in translated_key_dict.keys():
+                    if lang == 'en':
+                        continue
+                    search_data['%s-%s' % (key, lang)] = translated_key_dict[lang]
+        
+        return search_data
+
