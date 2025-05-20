@@ -60,4 +60,9 @@ def fluent_form_label(field, lang):
     if lang in form_label:
         return scheming_language_text(form_label[lang])
 
-    return lang.upper() + ' ' + scheming_language_text(field['label'])
+    if lang == 'en':
+        return 'English ' + scheming_language_text(field['label'])
+    elif lang == 'ga':
+        return 'Irish ' + scheming_language_text(field['label'])
+    else:
+        return lang.upper() + ' ' + scheming_language_text(field['label'])
