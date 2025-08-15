@@ -60,46 +60,14 @@ def fluent_form_label(field, lang):
     if lang in form_label:
         return h.scheming_language_text(form_label[lang])
 
-    return lang.upper() + ' ' + h.scheming_language_text(
-        field.get('label', field['field_name'])
-    )
+    return lang.upper() + ' ' + scheming_language_text(field['label'])
 
 
-@chained_helper
-def scheming_missing_required_fields(
-        next_helper, pages, data=None, package_id=None):
+def fluent_prefix_dict_keys(prefix, dict):
     """
-    """
-    if package_id:
-        try:
-            data = get_action('package_show')({}, {"id": package_id})
-        except (ObjectNotFound, NotAuthorized):
-            pass
-    if data is None:
-        data = {}
-    missing = next_helper(pages, data, package_id)
-    if not data.get('type'):
-        return missing
+    Add a prefix to each key in a dictionary.
 
-    schema = h.scheming_get_dataset_schema(data['type'])
-    for page_missing, page in zip(missing, pages):
-        for f in page['fields']:
-            if (
-                f['field_name'] not in data
-                or f['field_name'] in page_missing
-                or 'validators' not in f
-                or not any(v.startswith('fluent_') for v in f['validators'].split())
-                or not f.get('required')
-            ):
-                continue
-            required_langs = fluent_form_languages(f, schema=schema)
-            alternate_langs = fluent_alternate_languages(f, schema=schema)
-            value = data[f['field_name']]
-            for lang in required_langs:
-                if value.get(lang) or any(
-                    value.get(l) for l in alternate_langs.get(lang, [])
-                ):
-                    continue
-                page_missing.append(f['field_name'])
-                break
-    return missing
+    Used in the dictionary_form template to
+    pass the data to text/markdown snippets  
+    """
+    return { prefix + key: value for (key, value) in dict.items() }
