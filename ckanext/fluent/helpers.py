@@ -61,3 +61,13 @@ def fluent_form_label(field, lang):
         return scheming_language_text(form_label[lang])
 
     return lang.upper() + ' ' + scheming_language_text(field['label'])
+
+
+def fluent_prefix_dict_keys(prefix, dict):
+    """
+    Add a prefix to each key in a dictionary.
+
+    Used in the dictionary_form template to
+    pass the data to text/markdown snippets  
+    """
+    return { prefix + key: value for (key, value) in dict.items() }

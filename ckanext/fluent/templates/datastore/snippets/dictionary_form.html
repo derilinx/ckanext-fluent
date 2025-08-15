@@ -1,0 +1,27 @@
+{% ckan_extends %}
+{% if h.check_ckan_version('2.11') %}
+  {% block standard_fields %}
+    {% snippet 'scheming/form_snippets/fluent_text.html',
+      field={
+        'field_name': 'fields__' ~ position ~ '__label_translated',
+        'label': 'Label'
+      },
+      data=dict(
+        h.fluent_prefix_dict_keys('fields__' ~ position ~ '__', field.get('info', {})),
+        **h.fluent_prefix_dict_keys('fields__' ~ position ~ '__', data)
+      ),
+      errors=h.fluent_prefix_dict_keys('fields__' ~ position ~ '__', errors)
+    %}
+    {% snippet 'scheming/form_snippets/fluent_markdown.html',
+      field={
+        'field_name': 'fields__' ~ position ~ '__notes_translated',
+        'label': 'Label',
+      },
+      data=dict(
+        h.fluent_prefix_dict_keys('fields__' ~ position ~ '__', field.get('info', {})),
+        **h.fluent_prefix_dict_keys('fields__' ~ position ~ '__', data)
+      ),
+      errors=h.fluent_prefix_dict_keys('fields__' ~ position ~ '__', errors)
+    %}
+  {% endblock %}
+{% endif %}
