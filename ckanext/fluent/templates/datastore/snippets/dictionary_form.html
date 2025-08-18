@@ -15,7 +15,7 @@
     {% snippet 'scheming/form_snippets/fluent_markdown.html',
       field={
         'field_name': 'fields__' ~ position ~ '__notes_translated',
-        'label': 'Label',
+        'label': 'Description',
       },
       data=dict(
         h.fluent_prefix_dict_keys('fields__' ~ position ~ '__', field.get('info', {})),
