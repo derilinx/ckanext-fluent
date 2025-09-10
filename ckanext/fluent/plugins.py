@@ -46,6 +46,14 @@ class FluentPlugin(p.SingletonPlugin):
     def before_dataset_index(self, search_data: dict[str, Any]):
         translated_keys = ['notes_translated', 'title_translated'] 
 
+        from ckanext.scheming.plugins import SchemingDatasetsPlugin
+        schemas = SchemingDatasetsPlugin.instance._expanded_schemas
+        if search_data['type'] in schemas:
+            translated_keys.extend([
+               field['field_name'] for field in schemas[search_data['type']]['dataset_fields']
+               if 'fluent' in field.get('preset', '') or 'fluent' in field.get('validators', '') 
+            ])
+
         for key in translated_keys:
             if key in search_data and isinstance(search_data[key], dict):
                 translated_key_dict = search_data.pop(key)
