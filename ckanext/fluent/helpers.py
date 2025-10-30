@@ -60,8 +60,9 @@ def fluent_form_label(field, lang):
     if lang in form_label:
         return h.scheming_language_text(form_label[lang])
 
-    return lang.upper() + ' ' + scheming_language_text(field['label'])
-
+    return lang.upper() + ' ' + h.scheming_language_text(
+        field.get('label', field['field_name'])
+    )
 
 def fluent_prefix_dict_keys(prefix, dict):
     """
