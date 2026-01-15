@@ -80,7 +80,7 @@ def fluent_text(field, schema):
             return
 
         enforce_required = True
-        if not schema.get('draft_fields_required', True):
+        if schema and not schema.get('draft_fields_required', True):
             if data.get(('state',), '').startswith('draft'):
                 enforce_required = False
 

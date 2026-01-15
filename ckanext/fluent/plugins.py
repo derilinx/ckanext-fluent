@@ -70,7 +70,7 @@ class FluentPlugin(p.SingletonPlugin):
         def update_datastore_create_schema(self, schema):
             f = schema['fields']
             f['label_translated'] = f['notes_translated'] = [
-                get_validator('fluent_text')(None, None),
+                get_validator('fluent_text')(None, schema),
                 get_validator('to_datastore_plugin_data')('fluent')
             ]
             return schema
