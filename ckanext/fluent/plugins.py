@@ -44,14 +44,14 @@ class FluentPlugin(p.SingletonPlugin):
 
     # IPackageController
     def before_dataset_index(self, search_data: dict[str, Any]):
-        translated_keys = ['notes_translated', 'title_translated'] 
+        translated_keys = ['notes_translated', 'title_translated']
 
         from ckanext.scheming.plugins import SchemingDatasetsPlugin
         schemas = SchemingDatasetsPlugin.instance._expanded_schemas
         if search_data['type'] in schemas:
             translated_keys.extend([
                field['field_name'] for field in schemas[search_data['type']]['dataset_fields']
-               if 'fluent' in field.get('preset', '') or 'fluent' in field.get('validators', '') 
+               if 'fluent' in field.get('preset', '') or 'fluent' in field.get('validators', '')
             ])
 
         for key in translated_keys:
@@ -61,7 +61,7 @@ class FluentPlugin(p.SingletonPlugin):
                     if lang == 'en':
                         continue
                     search_data['%s-%s' % (key, lang)] = translated_key_dict[lang]
-        
+
         return search_data
 
     if check_ckan_version('2.11'):

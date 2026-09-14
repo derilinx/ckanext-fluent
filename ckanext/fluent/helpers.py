@@ -64,11 +64,12 @@ def fluent_form_label(field, lang):
         field.get('label', field['field_name'])
     )
 
+
 def fluent_prefix_dict_keys(prefix, dict):
     """
     Add a prefix to each key in a dictionary.
 
     Used in the dictionary_form template to
-    pass the data to text/markdown snippets  
+    pass the data to text/markdown snippets
     """
     return { prefix + key: value for (key, value) in dict.items() }
