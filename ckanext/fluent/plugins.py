@@ -79,10 +79,10 @@ class FluentPlugin(p.SingletonPlugin):
             plugin_data = plugin_data.get('fluent')
             if plugin_data:
                 info = field.setdefault('info', {})
-                if 'label_translated' in plugin_data:
+                if 'label_translated' in plugin_data and plugin_data['label_translated']:
                     info['label_translated'] = get_validator('fluent_text_output')(plugin_data['label_translated'])
                     info['label'] = h.scheming_language_text(info['label_translated'])
-                if 'notes_translated' in plugin_data:
+                if 'notes_translated' in plugin_data and plugin_data['notes_translated']:
                     info['notes_translated'] = get_validator('fluent_text_output')(plugin_data['notes_translated'])
                     info['notes'] = h.scheming_language_text(info['notes_translated'])
             return field
